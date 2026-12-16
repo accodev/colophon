@@ -1,0 +1,7 @@
+{
+  "name": "colophon",
+  "owner": { "name": "accodev" },
+  "plugins": [
+    { "name": "colophon", "source": "./", "description": "The turn report for Claude Code: time, output tokens and rate under each turn." }
+  ]
+}

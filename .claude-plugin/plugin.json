@@ -1,0 +1,27 @@
+{
+  "name": "colophon",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "The turn report for Claude Code: time, output tokens and rate under each turn.",
+  "hooks": "./claude/hooks.json",
+  "userConfig": {
+    "figures": {
+      "type": "string",
+      "title": "Figures",
+      "description": "Which figures the line shows, in this order, separated by commas: time, out, tps. Unknown words are ignored; empty means time,out,tps.",
+      "default": "time,out,tps"
+    },
+    "subagents": {
+      "type": "boolean",
+      "title": "Subagent line",
+      "description": "Draw an Agent: line under each subagent's result.",
+      "default": true
+    },
+    "minSeconds": {
+      "type": "number",
+      "title": "Shortest turn shown (seconds)",
+      "description": "Turns shorter than this get no line. 0 shows every turn.",
+      "default": 5
+    }
+  }
+}
