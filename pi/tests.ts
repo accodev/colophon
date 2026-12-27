@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { truncateToWidth, visibleWidth } from '@earendil-works/pi-tui'
 import colophon from './index.ts'
 import { answer, COMMAND_USAGE, duration, human, OFF_TEXT, ON_TEXT, readFigures, readSettings, reportLine, reportText, type Run, summary, table } from './report.ts'
@@ -210,8 +210,8 @@ test('hairline 2.x turn reports draw as colophon lines and do not count', async 
 })
 
 // Random figures must neither throw nor give a line the transcript cannot draw.
-test('human on random counts: a number and at most one suffix, one decimal under 10k', () => {
-  fc.assert(fc.property(fc.nat(Number.MAX_SAFE_INTEGER), (n) => {
+test('human on random counts: a number and at most one suffix, one decimal under 10k', async () => {
+  await fc.assert(fc.property(fc.nat(Number.MAX_SAFE_INTEGER), (n) => {
     const text = human(n)
     assert.match(text, /^\d+(\.\d{1,2})?[kMBTQ]?$/)
     if (n >= 1_000 && n < 9_950) assert.match(text, /^[1-9](\.[1-9])?k$/)
@@ -219,18 +219,18 @@ test('human on random counts: a number and at most one suffix, one decimal under
   }))
 })
 
-test('duration on random spans: one or two units, each below its carry', () => {
+test('duration on random spans: one or two units, each below its carry', async () => {
   const shape = /^(\d+d( ([1-9]|1\d|2[0-3])h)?|([1-9]|1\d|2[0-3])h( [1-5]?\dm)?|[1-5]?\dm( [1-5]?\ds)?|[1-5]?\ds)$/
-  fc.assert(fc.property(fc.integer({ min: -1e9, max: 1e12 }), (ms) => {
+  await fc.assert(fc.property(fc.integer({ min: -1e9, max: 1e12 }), (ms) => {
     const text = duration(ms)
     assert.match(text, shape)
     assert.doesNotMatch(text, /(^|\s)(60[sm]|24h|0[dhm])/)
   }))
 })
 
-test('reportLine on random figures and widths: the full line, or a tier that fits, or the rate', () => {
+test('reportLine on random figures and widths: the full line, or a tier that fits, or the rate', async () => {
   const figures = fc.uniqueArray(fc.constantFrom('time' as const, 'out' as const, 'tps' as const), { minLength: 1, maxLength: 3 })
-  fc.assert(fc.property(fc.nat(1e9), fc.nat(1e9), fc.nat(80), figures, (output, ms, width, chosen) => {
+  await fc.assert(fc.property(fc.nat(1e9), fc.nat(1e9), fc.nat(80), figures, (output, ms, width, chosen) => {
     const line = reportLine('Turn', output, ms, width, chosen)
     assert.ok(!line.includes('\n'))
     const last = chosen.includes('tps') ? `${ms > 0 ? Math.round(output / (ms / 1000)) : 0} tps` : null
@@ -240,8 +240,8 @@ test('reportLine on random figures and widths: the full line, or a tier that fit
   }))
 })
 
-test('answer on random arguments: never throws, always some text', () => {
-  fc.assert(fc.property(fc.string({ maxLength: 20 }), (args) => {
+test('answer on random arguments: never throws, always some text', async () => {
+  await fc.assert(fc.property(fc.string({ maxLength: 20 }), (args) => {
     assert.ok(answer(args, runs).text.length > 0)
   }))
 })
