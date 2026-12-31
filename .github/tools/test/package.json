@@ -1,12 +1,7 @@
 {
   "private": true,
-  "description": "The Claude Code and Pi builds CI tests the mod and the extension on. npm ci installs them from the lockfile, pinned by hash. Raise a version only on purpose: the mod API can change between releases.",
+  "description": "The Claude Code build CI tests the mod on. npm ci installs it from the lockfile, pinned by hash. Raise the version only on purpose: the mod API can change between releases.",
   "dependencies": {
-    "@anthropic-ai/claude-code": "2.1.312",
-    "@earendil-works/pi-coding-agent": "1.5.0"
-  },
-  "overrides": {
-    "cross-spawn": "7.1.2",
-    "minimatch": "11.0.12"
+    "@anthropic-ai/claude-code": "2.1.312"
   }
 }
