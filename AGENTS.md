@@ -23,7 +23,7 @@ claude plugin validate .
 claude plugin test .
 ```
 
-CI runs both on the Claude Code build in `.github/tools/test/package.json` (2.1.312, Node 22). `main` requires the `check` status. Raise the pin only on purpose, because the mod API can change between releases: edit the version, then run `npx -y npm@11 install --package-lock-only` in that folder. The same folder pins Pi for the e2e tests. `.github/tools/release` pins the build `publish.yml` tags with. CI installs each set with `npm ci` into `$RUNNER_TEMP`, outside the checkout, because `claude plugin validate` stops at 4096 files.
+CI runs both on the Claude Code build in `.github/tools/test/package.json` (2.1.312, Node 22). `main` requires the `check` status. Raise the pin only on purpose, because the mod API can change between releases: edit the version, then run `npx -y npm@11 install --package-lock-only` in that folder. The e2e tests run the Pi in the root `package-lock.json`, which Dependabot updates. `.github/tools/release` pins the build `publish.yml` tags with. CI installs each set with `npm ci` into `$RUNNER_TEMP`, outside the checkout, because `claude plugin validate` stops at 4096 files.
 
 ## Hooks
 
@@ -53,7 +53,7 @@ npm run e2e:claude
 npm run e2e:pi
 ```
 
-Screens land in `tests/e2e/out/`. The `e2e` workflow runs both on Linux for changes to `claude/`, `pi/`, `tests/e2e/` or the npm packages, with the builds in `.github/tools/test`.
+Screens land in `tests/e2e/out/`. The `e2e` workflow runs both on Linux for changes to `claude/`, `pi/`, `tests/e2e/` or the npm packages.
 
 ## Types
 
